@@ -1,6 +1,6 @@
 # Portfolio Website
 
-Live Now at (https://ruween.vercel.app/)[https://ruween.vercel.app/]
+Live Now at [https://ruween.vercel.app/](https://ruween.vercel.app/)
 
 A dark, terminal-themed single-page site built with React + Vite + Tailwind CSS.
 
