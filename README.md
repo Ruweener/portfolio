@@ -1,4 +1,4 @@
-# My Portfolio Website
+# Portfolio Website
 
 A dark, terminal-themed single-page site built with **React + Vite + Tailwind CSS**.
 
