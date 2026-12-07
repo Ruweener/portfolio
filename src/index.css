@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='light'] {
+  --bg: 250 250 247;
+  --panel: 255 255 255;
+  --border: 216 222 228;
+  --fg: 31 35 40;
+  --fg-soft: 59 67 75;
+  --muted: 87 96 106;
+  --accent: 26 127 55;
+  --link: 9 105 218;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: 13 17 23;
+  --panel: 22 27 34;
+  --border: 48 54 61;
+  --fg: 230 237 243;
+  --fg-soft: 201 209 217;
+  --muted: 139 148 158;
+  --accent: 63 185 80;
+  --link: 88 166 255;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-bg text-fg font-sans antialiased transition-colors duration-300;
+  }
+  ::selection {
+    @apply bg-accent/30;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@layer components {
+  .section {
+    @apply mx-auto max-w-5xl px-4 py-20 sm:px-6;
+  }
+  .card {
+    @apply rounded-lg border border-border bg-panel transition duration-200;
+  }
+  .card-hover {
+    @apply hover:-translate-y-1 hover:border-accent/60;
+  }
+  .tag {
+    @apply rounded border border-border bg-bg px-2 py-0.5 font-mono text-[13px] text-accent;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-md border px-4 py-2 font-mono text-sm transition duration-150;
+  }
+  /* Inverts and lifts against a hard offset shadow on hover; never fades. */
+  .btn-primary {
+    @apply btn border-accent bg-accent text-bg hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-transparent hover:text-accent hover:shadow-[2px_2px_0_0_rgb(var(--accent))];
+  }
+  .btn-ghost {
+    @apply btn border-border text-fg hover:border-accent hover:text-accent;
+  }
+  .input {
+    @apply w-full rounded-md border border-border bg-bg px-3 py-2 font-mono text-sm text-fg placeholder:text-muted focus:border-accent focus:outline-none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
